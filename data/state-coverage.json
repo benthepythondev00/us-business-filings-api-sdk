@@ -1,0 +1,56 @@
+{
+  "count": 5,
+  "states": [
+    {
+      "state": "CO",
+      "name": "Colorado",
+      "source_agency": "Colorado Secretary of State",
+      "cached_filings": 4930,
+      "latest_formation_date": "2026-12-20",
+      "last_sync_at": "2026-12-21T06:23:51Z",
+      "last_sync_rows": 400,
+      "last_sync_ok": true
+    },
+    {
+      "state": "CT",
+      "name": "Connecticut",
+      "source_agency": "Connecticut Secretary of the State",
+      "cached_filings": 2564,
+      "latest_formation_date": "2026-12-19",
+      "last_sync_at": "2026-12-21T06:23:52Z",
+      "last_sync_rows": 400,
+      "last_sync_ok": true
+    },
+    {
+      "state": "NY",
+      "name": "New York",
+      "source_agency": "New York Department of State",
+      "cached_filings": 4883,
+      "latest_formation_date": "2026-12-19",
+      "last_sync_at": "2026-12-21T06:23:52Z",
+      "last_sync_rows": 400,
+      "last_sync_ok": true
+    },
+    {
+      "state": "OR",
+      "name": "Oregon",
+      "source_agency": "Oregon Secretary of State",
+      "cached_filings": 433,
+      "latest_formation_date": "2026-12-15",
+      "last_sync_at": "2026-12-21T06:23:53Z",
+      "last_sync_rows": 400,
+      "last_sync_ok": true
+    },
+    {
+      "state": "TX",
+      "name": "Texas",
+      "source_agency": "Texas Comptroller / Secretary of State Open Data",
+      "cached_filings": 885,
+      "latest_formation_date": "2027-02-23",
+      "last_sync_at": "2026-12-21T06:23:54Z",
+      "last_sync_rows": 400,
+      "last_sync_ok": true
+    }
+  ],
+  "data_notice": "Official state public-record business entity registries. Personal email addresses and phone numbers are stripped; sole-proprietor or individual registered agent names may appear as published in public state records."
+}

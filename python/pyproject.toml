@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "us-business-filings-api"
+version = "1.0.0"
+description = "Typed Python client for the US Secretary of State New Business Filings API (Zyla API Hub listing 16138)"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Listingrail" }]
+keywords = ["business-filings", "secretary-of-state", "us-business-registry", "zyla", "api", "lead-generation"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://listingrail.com/"
+Repository = "https://github.com/benthepythondev00/us-business-filings-api-sdk"
+Documentation = "https://github.com/benthepythondev00/us-business-filings-api-llms"
+
+[tool.setuptools.packages.find]
+include = ["us_business_filings*"]
+
+[tool.setuptools.package-data]
+us_business_filings = ["py.typed"]

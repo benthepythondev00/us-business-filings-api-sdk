@@ -1,0 +1,369 @@
+{
+  "name": "Daily US New Business Filings Feed with Google Sheets and CRM Webhook",
+  "nodes": [
+    {
+      "name": "Start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -900,
+        -400
+      ],
+      "parameters": {
+        "width": 620,
+        "height": 500,
+        "content": "## Daily US new business filings feed\n\nRuns on a schedule after the API daily sync. Queries the [US Secretary of State New Business Filings API](https://zylalabs.com/api-marketplace/company+data/us+secretary+of+state+new+business+filings+api/16138) on Zyla API Hub for the selected states, drops `state:entity_id` pairs seen in the last `stateDays` days using workflow static data, and sends new rows to Google Sheets and optionally a CRM webhook.\n\n**Who it is for:** lead-gen agencies, B2B sales teams, accountants, insurers and researchers watching newly registered US businesses in CO, CT, NY, OR and TX.\n\n**How it works:** edit **Set feed settings**, attach a Zyla API key credential on **Fetch new filings**, replace the Google Sheet ID (or disable that branch), run once, then activate the daily schedule. Static data stores the seen keys, so no database is needed.\n\n**Cost (checked 2026-12-21):** Zyla API Hub Free is $0 for 100 requests/month at 60 requests/min; Basic $24.99 for 500; Pro $49.99 for 2,000; pay as you go $0.129948 per successful request. One request per selected state per run: all five states once a day is about 150 requests/month. Each response is capped at 100 rows."
+      }
+    },
+    {
+      "name": "Configure feed",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -220,
+        -400
+      ],
+      "parameters": {
+        "width": 420,
+        "height": 300,
+        "content": "### 1. Configure the feed\nEdit **Set feed settings**. `states` accepts CO, CT, NY, OR and TX (comma separated). `days` sets the formation-date window (1 to 365). `limit` is rows per state (1 to 100). `entityTypes` filters normalized types such as `LLC, Corporation` locally; leave empty for all. `stateDays` keeps dedupe keys for that many days (default 45). Set `sendToCrm` to true and paste your CRM webhook URL to post the batch. Use `days: 2` for a daily run so late arrivals are caught; raise it after a skipped run."
+      }
+    },
+    {
+      "name": "Authorize Zyla",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        -400
+      ],
+      "parameters": {
+        "width": 400,
+        "height": 260,
+        "content": "### 2. Authorize Zyla\nCreate an **HTTP Request** credential of type **Header Auth** named `Zyla API Key` with header name `Authorization` and header value `Bearer YOUR_ZYLA_API_KEY`, so the full header reads `Authorization: Bearer YOUR_ZYLA_API_KEY`. Select it on **Fetch new filings**. Get a key from the Free plan or 8-day trial on the [Zyla API Hub listing](https://zylalabs.com/api-marketplace/company+data/us+secretary+of+state+new+business+filings+api/16138). Never paste a key into the workflow JSON. Failed calls are not billed at pay-as-you-go rates."
+      }
+    },
+    {
+      "name": "Deliver new filings",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        700,
+        300
+      ],
+      "parameters": {
+        "width": 480,
+        "height": 200,
+        "content": "### 3. Deliver new filings\n**Split new rows** fans out one item per new filing for **Append to Google Sheets**. Create a sheet tab named `Filings` and paste the header row from `n8n/README.md`; auto-map matches those column names. When `sendToCrm` is true, **Send CRM webhook** posts one JSON batch to your webhook with `event`, `feed_date`, `count`, `states` and `filings`. Both branches skip when there are no new rows."
+      }
+    },
+    {
+      "name": "Daily schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -500,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7,
+              "triggerAtMinute": 30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Set feed settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -220,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "uf0000000001",
+              "name": "states",
+              "value": "CO,CT,NY,OR,TX",
+              "type": "string"
+            },
+            {
+              "id": "uf0000000002",
+              "name": "days",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "uf0000000003",
+              "name": "limit",
+              "value": 100,
+              "type": "number"
+            },
+            {
+              "id": "uf0000000004",
+              "name": "entityTypes",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "uf0000000005",
+              "name": "stateDays",
+              "value": 45,
+              "type": "number"
+            },
+            {
+              "id": "uf0000000006",
+              "name": "sendToCrm",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "uf0000000007",
+              "name": "crmWebhookUrl",
+              "value": "https://hooks.example.com/REPLACE-WITH-YOUR-CRM-WEBHOOK",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Split selected states",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        80,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const raw = $('Set feed settings').first().json;\nconst SUPPORTED = ['CO', 'CT', 'NY', 'OR', 'TX'];\nconst API_BASE = 'https://zylalabs.com/api/16138/us-secretary-of-state-new-business-filings-api';\nconst states = String(raw.states || '').split(/[,\\s]+/).map((s) => s.trim().toUpperCase()).filter(Boolean);\nif (!states.length) throw new Error('Select at least one state: CO, CT, NY, OR or TX');\nconst unknown = states.filter((s) => !SUPPORTED.includes(s));\nif (unknown.length) throw new Error('Unsupported states: ' + unknown.join(', ') + '. Supported: ' + SUPPORTED.join(', '));\nconst days = Number(raw.days);\nif (!Number.isInteger(days) || days < 1 || days > 365) throw new Error('days must be a whole number from 1 to 365');\nconst limit = Number(raw.limit);\nif (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new Error('limit must be a whole number from 1 to 100');\nreturn [...new Set(states)].map((state) => ({\n  json: {\n    state,\n    url: `${API_BASE}/46437/search-new-business-filings?state=${state}&days=${days}&limit=${limit}`,\n  },\n}));"
+      }
+    },
+    {
+      "name": "Fetch new filings",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        340,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "name": "Filter new filings and dedupe",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        600,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const settings = $('Set feed settings').first().json;\nconst input = $input.all().map((item) => item.json);\nconst FILING_URL = 'https://zylalabs.com/api-marketplace/company+data/us+secretary+of+state+new+business+filings+api/16138';\nconst FIELDS = ['state', 'entity_id', 'entity_name', 'entity_type', 'raw_entity_type', 'status', 'raw_status', 'formation_date', 'city', 'postal_code', 'county', 'registered_agent', 'source_agency', 'synced_at'];\nconst NULLABLE = ['raw_entity_type', 'raw_status', 'formation_date', 'city', 'postal_code', 'county', 'registered_agent'];\nconst clean = (value) => value === null || value === undefined ? '' : String(value).replace(/\\s+/g, ' ').trim();\nconst nullable = (value) => { const text = clean(value); return text === '' ? null : text; };\nconst allowedTypes = String(settings.entityTypes || '').split(',').map((part) => part.trim().toLowerCase()).filter(Boolean);\nconst stateDays = Math.max(1, Math.min(3650, Math.trunc(Number(settings.stateDays) || 45)));\nconst staticData = $getWorkflowStaticData('global');\nconst seen = staticData.usBusinessFilingsSeen && typeof staticData.usBusinessFilingsSeen === 'object' ? staticData.usBusinessFilingsSeen : {};\nconst now = Date.now();\nconst cutoff = now - stateDays * 24 * 60 * 60 * 1000;\nfor (const [key, stamp] of Object.entries(seen)) {\n  if (!stamp || stamp < cutoff) delete seen[key];\n}\nconst feedDate = new Date(now).toISOString().slice(0, 10);\nconst rows = [];\nconst used = new Set();\nfor (const entry of input) {\n  const filings = entry && Array.isArray(entry.filings) ? entry.filings : [];\n  for (const filing of filings) {\n    if (!filing || typeof filing !== 'object') continue;\n    const state = clean(filing.state).toUpperCase();\n    const entityId = clean(filing.entity_id);\n    if (!state || !entityId) continue;\n    const entityType = clean(filing.entity_type);\n    if (allowedTypes.length && !allowedTypes.includes(entityType.toLowerCase())) continue;\n    const key = `${state}:${entityId}`;\n    if (used.has(key) || seen[key]) continue;\n    used.add(key);\n    seen[key] = now;\n    const row = { dedupe_key: key, feed_date: feedDate };\n    for (const field of FIELDS) {\n      row[field] = NULLABLE.includes(field) ? nullable(filing[field]) : clean(filing[field]);\n    }\n    rows.push(row);\n  }\n}\nstaticData.usBusinessFilingsSeen = seen;\nif (!rows.length) return [];\nrows.sort((a, b) => a.state.localeCompare(b.state)\n  || String(b.formation_date || '').localeCompare(String(a.formation_date || ''))\n  || a.entity_name.localeCompare(b.entity_name)\n  || a.entity_id.localeCompare(b.entity_id));\nconst states = [...new Set(rows.map((row) => row.state))];\nconst count = rows.length;\nconst subject = `US new business filings: ${count} new ${count === 1 ? 'filing' : 'filings'}`;\nconst lines = rows.map((row, index) => `${index + 1}. ${row.entity_name || 'Unnamed entity'} (${row.state} ${row.entity_id}) | ${row.entity_type || ''} | ${row.formation_date || 'date unknown'} | ${row.city || ''}`.trim());\nconst digest = `${subject} (${states.join(', ')})\\n\\n${lines.join('\\n')}\\n\\nSource: ${FILING_URL}`;\nconst crmWebhookUrl = clean(settings.crmWebhookUrl);\nconst sendToCrm = settings.sendToCrm === true && crmWebhookUrl !== '' && !crmWebhookUrl.includes('REPLACE-WITH-YOUR-CRM-WEBHOOK');\nreturn [{ json: { count, subject, digest, feedDate, states, rows, crmWebhookUrl, sendToCrm } }];"
+      }
+    },
+    {
+      "name": "CRM webhook?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        860,
+        -140
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "uf-if-1",
+              "leftValue": "={{ $json.sendToCrm }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Send CRM webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        -140
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.crmWebhookUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ event: 'new_business_filings', feed_date: $json.feedDate, count: $json.count, states: $json.states, filings: $json.rows }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "name": "Split new rows",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        860,
+        120
+      ],
+      "parameters": {
+        "fieldToSplitOut": "rows",
+        "options": {}
+      }
+    },
+    {
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1120,
+        120
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Filings"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Daily schedule": {
+      "main": [
+        [
+          {
+            "node": "Set feed settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set feed settings": {
+      "main": [
+        [
+          {
+            "node": "Split selected states",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split selected states": {
+      "main": [
+        [
+          {
+            "node": "Fetch new filings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch new filings": {
+      "main": [
+        [
+          {
+            "node": "Filter new filings and dedupe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter new filings and dedupe": {
+      "main": [
+        [
+          {
+            "node": "CRM webhook?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split new rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CRM webhook?": {
+      "main": [
+        [
+          {
+            "node": "Send CRM webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Split new rows": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "active": false,
+  "versionId": "us-business-filings-daily-feed-v1"
+}

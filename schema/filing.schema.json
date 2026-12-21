@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/benthepythondev00/us-business-filings-api-sdk/main/schema/filing.schema.json",
+  "title": "US New Business Filing",
+  "description": "One row returned by the US Secretary of State New Business Filings API (Zyla API Hub listing 16138).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "state",
+    "entity_id",
+    "entity_name",
+    "entity_type",
+    "status",
+    "source_agency",
+    "synced_at"
+  ],
+  "properties": {
+    "state": {
+      "type": "string",
+      "description": "Two-letter state code: CO, CT, NY, OR or TX",
+      "enum": [
+        "CO",
+        "CT",
+        "NY",
+        "OR",
+        "TX"
+      ]
+    },
+    "entity_id": {
+      "type": "string",
+      "description": "Official state entity or filing number"
+    },
+    "entity_name": {
+      "type": "string",
+      "description": "Registered business name as filed with the state"
+    },
+    "entity_type": {
+      "type": "string",
+      "description": "Normalized legal type: LLC, Corporation, LP, Nonprofit or Other",
+      "enum": [
+        "LLC",
+        "Corporation",
+        "LP",
+        "Nonprofit",
+        "Other"
+      ]
+    },
+    "raw_entity_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "State entity type code or label, kept for audit"
+    },
+    "status": {
+      "type": "string",
+      "description": "Normalized status: Active, Inactive or Unknown",
+      "enum": [
+        "Active",
+        "Inactive",
+        "Unknown"
+      ]
+    },
+    "raw_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "State status code or text, kept for audit"
+    },
+    "formation_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Formation or registration date as YYYY-MM-DD, as published"
+    },
+    "city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Principal or registered city"
+    },
+    "postal_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Postal code as published"
+    },
+    "county": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "County name or state county code (Texas publishes numeric codes)"
+    },
+    "registered_agent": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Registered agent name when the state publishes one"
+    },
+    "source_agency": {
+      "type": "string",
+      "description": "Official state agency credited for the filing"
+    },
+    "synced_at": {
+      "type": "string",
+      "description": "UTC timestamp of the last successful state sync for the row"
+    }
+  }
+}

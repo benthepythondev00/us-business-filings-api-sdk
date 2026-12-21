@@ -1,0 +1,42 @@
+# US Business Filings API SDK and n8n workflow
+
+> Typed Python client, JavaScript fetch wrapper and importable n8n workflow for the US Secretary of State New Business Filings API on Zyla API Hub (listing 16138). The API returns newly registered US business entities from official state open-data registries in CO, CT, NY, OR and TX in one normalized JSON schema, synced daily.
+
+Canonical buyer page: https://zylalabs.com/api-marketplace/company+data/us+secretary+of+state+new+business+filings+api/16138
+Public health check: https://new-us-filings-api.45-81-7-108.nip.io/health
+OpenAPI 3.1.0: https://new-us-filings-api.45-81-7-108.nip.io/openapi.json
+Documentation repository: https://github.com/benthepythondev00/us-business-filings-api-llms
+Operator: https://listingrail.com/
+Snapshot: 2026-12-21
+
+## Repository files
+
+- [README](https://raw.githubusercontent.com/benthepythondev00/us-business-filings-api-sdk/main/README.md): Quick start, state coverage, field schema, endpoint tables, pricing, errors and runnable checks.
+- [Python client](https://raw.githubusercontent.com/benthepythondev00/us-business-filings-api-sdk/main/python/us_business_filings/client.py): Typed standard-library client for search, entity lookup, stats, states and public health.
+- [Python models](https://raw.githubusercontent.com/benthepythondev00/us-business-filings-api-sdk/main/python/us_business_filings/models.py): Dataclass models for filings and responses.
+- [Python daily feed example](https://raw.githubusercontent.com/benthepythondev00/us-business-filings-api-sdk/main/python/examples/daily_new_filings.py): Selected-state daily pull with a local JSON dedupe store keyed by state:entity_id.
+- [JavaScript fetch wrapper](https://raw.githubusercontent.com/benthepythondev00/us-business-filings-api-sdk/main/javascript/us-business-filings.js): ESM client for Node 18+ and modern browsers with matching TypeScript declarations.
+- [n8n workflow JSON](https://raw.githubusercontent.com/benthepythondev00/us-business-filings-api-sdk/main/n8n/us-business-filings-daily-feed.json): Daily schedule, selected states, static-data dedupe, Google Sheets append and optional CRM webhook.
+- [n8n setup guide](https://raw.githubusercontent.com/benthepythondev00/us-business-filings-api-sdk/main/n8n/README.md): Credential, feed settings, sheet header row and webhook payload.
+- [Filing JSON Schema](https://raw.githubusercontent.com/benthepythondev00/us-business-filings-api-sdk/main/schema/filing.schema.json): Draft 2020-12 schema for the 14 row fields.
+- [Product snapshot](https://raw.githubusercontent.com/benthepythondev00/us-business-filings-api-sdk/main/data/product.json): Product, pricing, endpoints, states and fields captured 2026-12-21.
+- [Sample filings](https://raw.githubusercontent.com/benthepythondev00/us-business-filings-api-sdk/main/data/sample-filings.json): 25 real rows captured 2026-12-21 across all five states.
+
+## Key facts
+
+- **Coverage:** CO, CT, NY, OR and TX only, from official state open-data portals. Other state codes return HTTP 400.
+- **Snapshot (2026-12-21):** 13,695 cached filings across 5 of 5 states, last sync 2026-12-21T06:23:54Z. Rolling 7-day stats total: 6,115 filings.
+- **Endpoints:** Zyla API Hub gateway at https://zylalabs.com/api/16138/us-secretary-of-state-new-business-filings-api with search (46437), entity lookup (46438), stats (46439) and states (46440), plus public origin /health.
+- **Auth:** Zyla buyer key in `Authorization: Bearer <key>`. The public /health call needs no key.
+- **Limits:** search returns 1 to 100 rows per request (20 default), offset up to 10,000, days 1 to 365, rate limit 60 to 240 requests per minute by plan.
+- **Pricing:** Free $0 for 100 requests/month; pay as you go $0.129948 per successful 2xx request; Basic $24.99/500; Pro $49.99/2,000; ProPlus $99.99/5,000; Premium $199.99/20,000; Elite $499.99/100,000; Ultimate $999.99/300,000; yearly is 10 monthly payments; 8-day trial.
+- **Row fields:** state, entity_id, entity_name, entity_type, raw_entity_type, status, raw_status, formation_date, city, postal_code, county, registered_agent, source_agency, synced_at.
+- **Cadence:** daily per-state sync. /health and /v1/states report last sync timestamps and cached row counts.
+- **Privacy:** personal emails and phone numbers are stripped before storage; registered agent names appear only when an official state record publishes them.
+- **License:** MIT for this SDK repository.
+
+## Optional
+
+- [Zyla API Hub listing and checkout](https://zylalabs.com/api-marketplace/company+data/us+secretary+of+state+new+business+filings+api/16138)
+- [Public health endpoint](https://new-us-filings-api.45-81-7-108.nip.io/health)
+- [Operator: Listingrail](https://listingrail.com/)

@@ -1,0 +1,19 @@
+{
+  "source": "cache",
+  "entity": {
+    "state": "CO",
+    "entity_id": "20268523244",
+    "entity_name": "White Pine Media LLC",
+    "entity_type": "LLC",
+    "raw_entity_type": "DLLC",
+    "status": "Active",
+    "raw_status": "Good Standing",
+    "formation_date": "2026-12-20",
+    "city": "Colorado Springs",
+    "postal_code": "80908",
+    "county": null,
+    "registered_agent": "HANANIAH ORVEDAHL",
+    "source_agency": "Colorado Secretary of State",
+    "synced_at": "2026-12-21T06:23:51Z"
+  }
+}

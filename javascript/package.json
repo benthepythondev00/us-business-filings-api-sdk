@@ -1,0 +1,38 @@
+{
+  "name": "us-business-filings-api",
+  "version": "1.0.0",
+  "description": "Zero-dependency fetch wrapper for the US Secretary of State New Business Filings API (Zyla API Hub listing 16138)",
+  "type": "module",
+  "main": "./us-business-filings.js",
+  "types": "./us-business-filings.d.ts",
+  "exports": {
+    ".": {
+      "types": "./us-business-filings.d.ts",
+      "import": "./us-business-filings.js"
+    }
+  },
+  "files": [
+    "us-business-filings.js",
+    "us-business-filings.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test tests/test_wrapper.mjs"
+  },
+  "keywords": [
+    "business-filings",
+    "secretary-of-state",
+    "us-business-registry",
+    "zyla",
+    "api",
+    "fetch"
+  ],
+  "homepage": "https://listingrail.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/benthepythondev00/us-business-filings-api-sdk.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

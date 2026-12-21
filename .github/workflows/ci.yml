@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Python client tests
+        working-directory: python
+        run: python3 -m unittest discover -s tests -v
+      - name: JavaScript wrapper tests
+        working-directory: javascript
+        run: node --test tests/test_wrapper.mjs
+      - name: n8n Code node harness
+        run: node tests/workflow_code_harness.mjs
+      - name: Bundle tests
+        run: python3 -m unittest discover -s tests -p "test_bundle.py" -v

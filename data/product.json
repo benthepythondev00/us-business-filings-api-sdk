@@ -1,0 +1,332 @@
+{
+  "captured_on": "2026-12-21",
+  "product": {
+    "name": "US Secretary of State New Business Filings API",
+    "short_name": "US Business Filings API",
+    "operator": "Listingrail",
+    "operator_url": "https://listingrail.com/",
+    "listing_url": "https://zylalabs.com/api-marketplace/company+data/us+secretary+of+state+new+business+filings+api/16138",
+    "zyla_api_id": 16138,
+    "product_key": "us-sos-new-business-filings",
+    "listing_status": "public",
+    "trial_days": 8,
+    "category": "Company Data",
+    "gateway_base": "https://zylalabs.com/api/16138/us-secretary-of-state-new-business-filings-api",
+    "origin_base": "https://new-us-filings-api.45-81-7-108.nip.io",
+    "health_url": "https://new-us-filings-api.45-81-7-108.nip.io/health",
+    "openapi_url": "https://new-us-filings-api.45-81-7-108.nip.io/openapi.json",
+    "docs_repo": "https://github.com/benthepythondev00/us-business-filings-api-llms",
+    "license": "MIT for this SDK repository"
+  },
+  "live_stats": {
+    "health": {
+      "status": "ok",
+      "supported_states": 5,
+      "states_loaded": 5,
+      "total_filings": 13695,
+      "last_sync": "2026-12-21T06:23:54Z"
+    },
+    "states_loaded": 5,
+    "cached_by_state": {
+      "CO": 4930,
+      "CT": 2564,
+      "NY": 4883,
+      "OR": 433,
+      "TX": 885
+    },
+    "stats_7d_total": 6115
+  },
+  "pricing": {
+    "billing_platform": "Zyla API Hub",
+    "billing_note": "Pay-per-successful-request: $0.129948 USD is billed for each 2xx response. Failed calls are free.",
+    "pay_as_you_go_per_call_usd": 0.129948,
+    "trial_days": 8,
+    "monthly_plans": [
+      {
+        "name": "Free",
+        "price_usd": 0,
+        "requests_per_month": 100,
+        "rate_limit_per_minute": 60
+      },
+      {
+        "name": "Basic",
+        "price_usd": 24.99,
+        "requests_per_month": 500,
+        "rate_limit_per_minute": 60
+      },
+      {
+        "name": "Pro",
+        "price_usd": 49.99,
+        "requests_per_month": 2000,
+        "rate_limit_per_minute": 60
+      },
+      {
+        "name": "ProPlus",
+        "price_usd": 99.99,
+        "requests_per_month": 5000,
+        "rate_limit_per_minute": 120
+      },
+      {
+        "name": "Premium",
+        "price_usd": 199.99,
+        "requests_per_month": 20000,
+        "rate_limit_per_minute": 120
+      },
+      {
+        "name": "Elite",
+        "price_usd": 499.99,
+        "requests_per_month": 100000,
+        "rate_limit_per_minute": 240
+      },
+      {
+        "name": "Ultimate",
+        "price_usd": 999.99,
+        "requests_per_month": 300000,
+        "rate_limit_per_minute": 240
+      }
+    ],
+    "yearly_plans": [
+      {
+        "name": "Basic",
+        "price_usd": 249.9,
+        "requests_per_month": 500,
+        "rate_limit_per_minute": 60
+      },
+      {
+        "name": "Pro",
+        "price_usd": 499.9,
+        "requests_per_month": 2000,
+        "rate_limit_per_minute": 60
+      },
+      {
+        "name": "ProPlus",
+        "price_usd": 999.9,
+        "requests_per_month": 5000,
+        "rate_limit_per_minute": 120
+      },
+      {
+        "name": "Premium",
+        "price_usd": 1999.9,
+        "requests_per_month": 20000,
+        "rate_limit_per_minute": 120
+      },
+      {
+        "name": "Elite",
+        "price_usd": 4999.9,
+        "requests_per_month": 100000,
+        "rate_limit_per_minute": 240
+      },
+      {
+        "name": "Ultimate",
+        "price_usd": 9999.9,
+        "requests_per_month": 300000,
+        "rate_limit_per_minute": 240
+      }
+    ],
+    "yearly_note": "Yearly plans cost 10 times the monthly price and keep the same request quota and rate limit."
+  },
+  "endpoints": [
+    {
+      "name": "Search new business filings",
+      "id": 46437,
+      "method": "GET",
+      "gateway_path": "46437/search-new-business-filings",
+      "origin_path": "/v1/filings/search",
+      "auth": "Zyla buyer key",
+      "parameters": [
+        "state",
+        "q",
+        "entity_type",
+        "status",
+        "city",
+        "since",
+        "until",
+        "days",
+        "limit",
+        "offset"
+      ]
+    },
+    {
+      "name": "Lookup business entity by state and ID",
+      "id": 46438,
+      "method": "GET",
+      "gateway_path": "46438/lookup-business-entity-by-state-and-id",
+      "origin_path": "/v1/filings/entity",
+      "auth": "Zyla buyer key",
+      "parameters": [
+        "state",
+        "entity_id",
+        "live"
+      ]
+    },
+    {
+      "name": "Get state filing statistics",
+      "id": 46439,
+      "method": "GET",
+      "gateway_path": "46439/get-state-filing-statistics",
+      "origin_path": "/v1/filings/stats",
+      "auth": "Zyla buyer key",
+      "parameters": [
+        "state",
+        "days"
+      ]
+    },
+    {
+      "name": "List supported states and freshness",
+      "id": 46440,
+      "method": "GET",
+      "gateway_path": "46440/list-supported-states-and-freshness",
+      "origin_path": "/v1/states",
+      "auth": "Zyla buyer key",
+      "parameters": []
+    },
+    {
+      "name": "Health and cache freshness",
+      "id": null,
+      "method": "GET",
+      "gateway_path": null,
+      "origin_path": "/health",
+      "auth": "None",
+      "parameters": []
+    }
+  ],
+  "fields": [
+    {
+      "name": "state",
+      "type": "string",
+      "nullable": false,
+      "description": "Two-letter state code: CO, CT, NY, OR or TX"
+    },
+    {
+      "name": "entity_id",
+      "type": "string",
+      "nullable": false,
+      "description": "Official state entity or filing number"
+    },
+    {
+      "name": "entity_name",
+      "type": "string",
+      "nullable": false,
+      "description": "Registered business name as filed with the state"
+    },
+    {
+      "name": "entity_type",
+      "type": "string",
+      "nullable": false,
+      "description": "Normalized legal type: LLC, Corporation, LP, Nonprofit or Other"
+    },
+    {
+      "name": "raw_entity_type",
+      "type": "string",
+      "nullable": true,
+      "description": "State entity type code or label, kept for audit"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false,
+      "description": "Normalized status: Active, Inactive or Unknown"
+    },
+    {
+      "name": "raw_status",
+      "type": "string",
+      "nullable": true,
+      "description": "State status code or text, kept for audit"
+    },
+    {
+      "name": "formation_date",
+      "type": "string",
+      "nullable": true,
+      "description": "Formation or registration date as YYYY-MM-DD, as published"
+    },
+    {
+      "name": "city",
+      "type": "string",
+      "nullable": true,
+      "description": "Principal or registered city"
+    },
+    {
+      "name": "postal_code",
+      "type": "string",
+      "nullable": true,
+      "description": "Postal code as published"
+    },
+    {
+      "name": "county",
+      "type": "string",
+      "nullable": true,
+      "description": "County name or state county code (Texas publishes numeric codes)"
+    },
+    {
+      "name": "registered_agent",
+      "type": "string",
+      "nullable": true,
+      "description": "Registered agent name when the state publishes one"
+    },
+    {
+      "name": "source_agency",
+      "type": "string",
+      "nullable": false,
+      "description": "Official state agency credited for the filing"
+    },
+    {
+      "name": "synced_at",
+      "type": "string",
+      "nullable": false,
+      "description": "UTC timestamp of the last successful state sync for the row"
+    }
+  ],
+  "state_coverage": [
+    {
+      "state": "CO",
+      "name": "Colorado",
+      "source_agency": "Colorado Secretary of State",
+      "cached_filings": 4930,
+      "latest_formation_date": "2026-12-20",
+      "last_sync_at": "2026-12-21T06:23:51Z",
+      "last_sync_rows": 400,
+      "last_sync_ok": true
+    },
+    {
+      "state": "CT",
+      "name": "Connecticut",
+      "source_agency": "Connecticut Secretary of the State",
+      "cached_filings": 2564,
+      "latest_formation_date": "2026-12-19",
+      "last_sync_at": "2026-12-21T06:23:52Z",
+      "last_sync_rows": 400,
+      "last_sync_ok": true
+    },
+    {
+      "state": "NY",
+      "name": "New York",
+      "source_agency": "New York Department of State",
+      "cached_filings": 4883,
+      "latest_formation_date": "2026-12-19",
+      "last_sync_at": "2026-12-21T06:23:52Z",
+      "last_sync_rows": 400,
+      "last_sync_ok": true
+    },
+    {
+      "state": "OR",
+      "name": "Oregon",
+      "source_agency": "Oregon Secretary of State",
+      "cached_filings": 433,
+      "latest_formation_date": "2026-12-15",
+      "last_sync_at": "2026-12-21T06:23:53Z",
+      "last_sync_rows": 400,
+      "last_sync_ok": true
+    },
+    {
+      "state": "TX",
+      "name": "Texas",
+      "source_agency": "Texas Comptroller / Secretary of State Open Data",
+      "cached_filings": 885,
+      "latest_formation_date": "2027-02-23",
+      "last_sync_at": "2026-12-21T06:23:54Z",
+      "last_sync_rows": 400,
+      "last_sync_ok": true
+    }
+  ],
+  "data_notice": "Official state public-record business entity registries. Personal email addresses and phone numbers are stripped; sole-proprietor or individual registered agent names may appear as published in public state records."
+}
